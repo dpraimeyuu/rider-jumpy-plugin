@@ -12,8 +12,9 @@ jobs:
 
     strategy:
       matrix:
-        # Test against different Rider versions
-        rider-version: ['2023.3', '2024.1', '2024.2', '2024.3']
+        # Rider versions that build on JDK 21 (branches 253-261).
+        # 2026.2+ (branch 262+) require JDK 25 and are covered by the Plugin Verifier instead.
+        rider-version: ['2025.3', '2026.1']
       fail-fast: false
 
     steps:
@@ -32,7 +33,7 @@ jobs:
 
     - name: Update Rider version
       run: |
-        sed -i 's/version.set(".*")/version.set("${{ matrix.rider-version }}")/' build.gradle.kts
+        sed -i 's/^platformVersion=.*/platformVersion=${{ matrix.rider-version }}/' gradle.properties
 
     - name: Build with Rider ${{ matrix.rider-version }}
       run: ./gradlew buildPlugin

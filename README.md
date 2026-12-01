@@ -53,7 +53,7 @@ Type "ai" to jump to the second "item"
 
 ### Prerequisites
 
-- JDK 17 or higher
+- JDK 21 (required to build against the Rider 2026.1 SDK)
 - Internet connection (for Gradle to download dependencies)
 
 ### Build Steps
@@ -121,7 +121,7 @@ When activated:
 
 ## Compatibility
 
-- **Platform**: JetBrains Rider 2023.3+
+- **Platform**: JetBrains Rider 2026.1+ (builds 261–263.*)
 - **Language**: Kotlin
 - **SDK**: IntelliJ Platform SDK
 

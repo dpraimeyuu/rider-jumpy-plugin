@@ -3,6 +3,10 @@
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
+# IntelliJ Platform Gradle Plugin
+.intellijPlatform/
+.kotlin/
+
 # IntelliJ IDEA
 .idea/
 *.iml

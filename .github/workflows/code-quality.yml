@@ -24,14 +24,11 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Run plugin verification
-      run: ./gradlew verifyPlugin
-
     - name: Check plugin configuration
-      run: ./gradlew verifyPluginConfiguration
+      run: ./gradlew verifyPluginProjectConfiguration
 
     - name: IntelliJ Plugin Verifier
-      run: ./gradlew runPluginVerifier
+      run: ./gradlew verifyPlugin
       continue-on-error: true
 
     - name: Upload verification report

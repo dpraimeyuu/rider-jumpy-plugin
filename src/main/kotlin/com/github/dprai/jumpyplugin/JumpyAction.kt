@@ -1,5 +1,6 @@
 package com.github.dprai.jumpyplugin
 
+import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
@@ -45,4 +46,8 @@ class JumpyAction : AnAction() {
         val editor = e.getData(CommonDataKeys.EDITOR)
         e.presentation.isEnabled = editor != null && e.project != null
     }
+
+    // Required since the platform no longer provides a default; update() only reads
+    // data keys, which is safe on a background thread.
+    override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 }
